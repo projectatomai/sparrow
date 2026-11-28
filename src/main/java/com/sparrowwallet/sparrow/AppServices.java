@@ -1125,12 +1125,8 @@ public class AppServices {
     }
 
     public static Theme getActiveTheme() {
-        Theme theme = Config.get().getTheme();
-        if(theme == null || theme == Theme.SYSTEM) {
-            return systemDarkTheme ? Theme.DARK : Theme.LIGHT;
-        }
-
-        return theme;
+        //The Project ATOM Mac build always uses the Calm ledger theme (darktheme.css)
+        return Theme.DARK;
     }
 
     public static boolean isDarkTheme() {

@@ -110,7 +110,7 @@
                                 <CheckMenuItem fx:id="hideEmptyUsedAddresses" mnemonicParsing="false" text="Hide Empty Used Addresses" onAction="#hideEmptyUsedAddresses"/>
                             </items>
                         </Menu>
-                        <Menu mnemonicParsing="false" text="Theme">
+                        <Menu mnemonicParsing="false" text="Theme" visible="false">
                             <items>
                                 <RadioMenuItem mnemonicParsing="false" text="System" toggleGroup="$theme" onAction="#setTheme">
                                     <userData>
