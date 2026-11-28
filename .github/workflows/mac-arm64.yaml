@@ -1,0 +1,43 @@
+name: Mac Apple Silicon build
+
+on:
+  push:
+    branches: [ master, atom-calm-ledger ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  JDK_JAVAC_OPTIONS: '-Xlint:-module'
+
+jobs:
+  mac-arm64:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          submodules: recursive
+      - name: Clear Java tool-cache for reproducibility
+        run: rm -rf "$RUNNER_TOOL_CACHE"/Java_*
+      - name: Set up JDK 25.0.5.1
+        uses: actions/setup-java@0f481fcb613427c0f801b606911222b5b6f3083a # v5.5.0
+        with:
+          distribution: 'temurin'
+          java-version: '25.0.5+100000002.0.LTS'
+      - name: Build Sparrow.app (arm64)
+        run: ./gradlew jpackage
+      - name: Ad-hoc sign and zip the app
+        run: |
+          cd build/jpackage
+          codesign --force --deep --sign - Sparrow.app
+          lipo -archs Sparrow.app/Contents/MacOS/Sparrow
+          ditto -c -k --keepParent Sparrow.app Sparrow-ATOM-macOS-arm64.zip
+          shasum -a 256 Sparrow-ATOM-macOS-arm64.zip | tee Sparrow-ATOM-macOS-arm64.zip.sha256
+      - name: Upload Artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: Sparrow-ATOM-macOS-arm64
+          path: |
+            build/jpackage/Sparrow-ATOM-macOS-arm64.zip
+            build/jpackage/Sparrow-ATOM-macOS-arm64.zip.sha256

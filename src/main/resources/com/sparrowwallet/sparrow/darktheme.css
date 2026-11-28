@@ -1,15 +1,39 @@
+/* Calm ledger theme for the Project ATOM Mac build: true black, soft off-white text, one warm accent, pill buttons */
 .root {
-    -fx-accent: #166793;
-    -fx-focus-color: -fx-accent;
-    -fx-base: #1b1d1f;
-    -fx-control-inner-background: derive(-fx-base, 25%);
-    -fx-control-inner-background-alt: -fx-control-inner-background ;
-    -fx-default-button: #1e88cf;
-    -fx-box-border: ladder(-fx-color, black 20%, derive(-fx-color,40%) 30%);
+    -atom-bg: #000000;
+    -atom-surface: #0b0b0b;
+    -atom-raised: #141414;
+    -atom-line: #222222;
+    -atom-text: #ece6dc;
+    -atom-muted: #8c877f;
+    -atom-accent: #e2b36a;
+    -atom-accent-ink: #1a1408;
+
+    -fx-accent: #e2b36a;
+    -fx-focus-color: rgba(226, 179, 106, 0.55);
+    -fx-faint-focus-color: rgba(226, 179, 106, 0.12);
+    -fx-base: #161616;
+    -fx-background: #000000;
+    -fx-control-inner-background: #0b0b0b;
+    -fx-control-inner-background-alt: #0b0b0b;
+    -fx-default-button: #e2b36a;
+    -fx-selection-bar: #2e2618;
+    -fx-selection-bar-non-focused: #1f1b14;
+    -fx-selection-bar-text: #ece6dc;
+    -fx-text-base-color: #ece6dc;
+    -fx-text-background-color: #ece6dc;
+    -fx-text-inner-color: #ece6dc;
+    -fx-mid-text-color: #8c877f;
+    -fx-box-border: #222222;
+    -fx-text-box-border: #262626;
+    -fx-outer-border: #222222;
+    -fx-inner-border: transparent;
+    -fx-shadow-highlight-color: transparent;
+    -fx-font-size: 13.5px;
 }
 
 .label {
-    -fx-text-fill: lightgray;
+    -fx-text-fill: #ece6dc;
 }
 
 .text-field, .text-area {
@@ -126,56 +150,99 @@ HorizontalHeaderColumn > TableColumnHeader.column-header.table-column{
 }
 
 .root .list-menu {
-    -fx-background-color: #2284bb;
+    -fx-background-color: -atom-surface;
+    -fx-border-color: transparent -atom-line transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 14 10 14 10;
+    -fx-spacing: 4;
 }
 
 .root .list-item {
-    -fx-pref-width: 180;
-    -fx-background-color: #2284bb;
+    -fx-pref-width: 170;
+    -fx-background-color: transparent;
+    -fx-background-radius: 14;
+    -fx-border-color: transparent;
+    -fx-text-fill: -atom-muted;
+    -fx-font-size: 12.5px;
+    -fx-graphic-text-gap: 8;
+}
+
+.root .list-item * {
+    -fx-fill: -atom-muted;
+    -fx-text-fill: -atom-muted;
 }
 
 .root .list-item:hover {
-    -fx-background-color: linear-gradient(to right, #2284bb, derive(#388fc7, 10%));
+    -fx-background-color: -atom-raised;
+}
+
+.root .list-item:hover * {
+    -fx-fill: -atom-text;
+    -fx-text-fill: -atom-text;
 }
 
 .root .list-item:selected {
-    -fx-background-color: linear-gradient(to right, #2284bb, derive(#1479bb, -10%));
+    -fx-background-color: #1c1810;
+}
+
+.root .list-item:selected * {
+    -fx-fill: -atom-accent;
+    -fx-text-fill: -atom-accent;
 }
 
 .root .list-item:disabled {
-    -fx-background-color: #626367;
-    -fx-border-color: #626367;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-opacity: 0.35;
 }
 
 .root .tab-pane > .tab-header-area > .headers-region {
-    -fx-color: derive(-fx-base, 40%);
-    -fx-mark-color: ladder(-fx-base, white 30%, derive(-fx-base,-63%) 31%);
+    -fx-color: -atom-raised;
+    -fx-mark-color: -atom-muted;
 }
 
-.root .tab-pane > .tab-header-area > .headers-region > .tab .tab-label .label {
-    -fx-text-fill: derive(white, -8%);
+.root .tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: -atom-bg;
+    -fx-border-color: transparent transparent -atom-line transparent;
+}
+
+.root .tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-radius: 999;
+    -fx-background-insets: 4 2 4 2;
+    -fx-padding: 6 14 6 14;
+}
+
+.root .tab-pane > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: -atom-raised;
+}
+
+.root .tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: #1c1810;
+}
+
+.root .tab-pane > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+.root .tab-pane > .tab-header-area > .headers-region > .tab .tab-label .label,
+.root #tabs > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: -atom-muted;
 }
 
 .root .tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label .label,
-.root .tab-pane > .tab-header-area > .headers-region > .tab:hover .tab-label .label {
-    -fx-text-fill: white;
-}
-
-.root #tabs > .tab-header-area > .headers-region > .tab .tab-label {
-    -fx-text-fill: derive(white, -8%);
-}
-
+.root .tab-pane > .tab-header-area > .headers-region > .tab:hover .tab-label .label,
 .root #tabs > .tab-header-area > .headers-region > .tab:selected .tab-label,
 .root #tabs > .tab-header-area > .headers-region > .tab:hover .tab-label {
-    -fx-text-fill: white;
+    -fx-text-fill: -atom-text;
 }
 
 .root .wallet-subtabs > .tab-header-area > .headers-region > .tab {
-    -fx-background-color: derive(#2284bb, 32%);
+    -fx-background-color: transparent;
 }
 
 .root .wallet-subtabs > .tab-header-area > .headers-region > .tab:selected {
-    -fx-background-color: #2284bb;
+    -fx-background-color: #1c1810;
 }
 
 #inputsPie .default-color0.chart-pie {
@@ -274,11 +341,11 @@ HorizontalHeaderColumn > TableColumnHeader.column-header.table-column{
 }
 
 .root .readonly.text-input {
-    -fx-text-fill: lightgray;
+    -fx-text-fill: -atom-text;
 }
 
 .root .descriptor-text {
-    -fx-fill: lightgray;
+    -fx-fill: -atom-text;
 }
 
 .root .success {
@@ -307,7 +374,7 @@ HorizontalHeaderColumn > TableColumnHeader.column-header.table-column{
 }
 
 .root .placeholder .hyperlink {
-    -fx-text-fill: derive(#1e88cf, 20%);
+    -fx-text-fill: -atom-accent;
 }
 
 .root .box-overlay {
@@ -323,11 +390,11 @@ HorizontalHeaderColumn > TableColumnHeader.column-header.table-column{
 }
 
 .root #transactionDiagram .coins-icon, .root #transactionDiagram .user-icon {
-    -fx-text-fill: lightgray;
+    -fx-text-fill: -atom-text;
 }
 
 .root #transactionDiagram .size-indicator {
-    -fx-fill: lightgray;
+    -fx-fill: -atom-text;
 }
 
 .root #transactionDiagram .inputs-type, .root #transactionDiagram .input-line, .root #transactionDiagram .output-line {
@@ -344,11 +411,11 @@ HorizontalHeaderColumn > TableColumnHeader.column-header.table-column{
 }
 
 .root .hyperlink {
-    -fx-text-fill: #229df5;
+    -fx-text-fill: -atom-accent;
 }
 
 .root .hyperlink:visited {
-    -fx-text-fill: #229df5;
+    -fx-text-fill: -atom-accent;
 }
 
 #grid .spreadsheet-cell.selection {
@@ -356,11 +423,11 @@ HorizontalHeaderColumn > TableColumnHeader.column-header.table-column{
 }
 
 .root .block-height {
-    -fx-fill: derive(lightgray, -20%);
+    -fx-fill: #5e5a54;
 }
 
 .root .blocks-separator {
-    -fx-stroke: derive(lightgray, -20%);
+    -fx-stroke: #5e5a54;
 }
 
 .root .block-confirmed .block-unused {
@@ -384,7 +451,7 @@ HorizontalHeaderColumn > TableColumnHeader.column-header.table-column{
 }
 
 .root .label .address-chunk {
-    -fx-fill: lightgray;
+    -fx-fill: -atom-text;
 }
 
 .root .tree-table-view .address-chunk,
@@ -401,4 +468,484 @@ HorizontalHeaderColumn > TableColumnHeader.column-header.table-column{
 
 .root.chunk-addresses .tree-table-view .tree-table-row-cell:selected .address-chunk.alternate {
     -fx-fill: derive(-fx-selection-bar-text, -20%);
+}
+
+/* ---------- Calm ledger: shared controls ---------- */
+
+.root, .root .wallet-pane, .root .dialog-pane, .root .dialog-pane > .content {
+    -fx-background-color: -atom-bg;
+}
+
+.root .dialog-pane > .header-panel {
+    -fx-background-color: -atom-bg;
+    -fx-border-color: transparent transparent -atom-line transparent;
+    -fx-padding: 18 24 16 24;
+}
+
+.root .dialog-pane > .header-panel .label {
+    -fx-text-fill: -atom-text;
+    -fx-font-size: 20px;
+}
+
+.root .dialog-pane > .button-bar > .container {
+    -fx-padding: 14 24 18 24;
+}
+
+/* Pill buttons */
+.root .button, .root .menu-button, .root .split-menu-button {
+    -fx-background-color: -atom-raised;
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+    -fx-border-color: -atom-line;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+    -fx-padding: 5 13 5 13;
+    -fx-text-fill: -atom-text;
+}
+
+.root .button:hover, .root .menu-button:hover, .root .split-menu-button:hover {
+    -fx-background-color: #1d1d1d;
+    -fx-border-color: #333333;
+    -fx-text-fill: -atom-text;
+}
+
+.root .button:pressed, .root .button:armed {
+    -fx-background-color: #242424;
+}
+
+.root .button:focused {
+    -fx-border-color: rgba(226, 179, 106, 0.55);
+}
+
+.root .button:default {
+    -fx-base: -atom-accent;
+    -fx-background-color: -atom-accent;
+    -fx-border-color: -atom-accent;
+    -fx-text-fill: -atom-accent-ink;
+    -fx-font-weight: bold;
+}
+
+.root .button:default:hover {
+    -fx-background-color: #ecc283;
+    -fx-border-color: #ecc283;
+    -fx-text-fill: -atom-accent-ink;
+}
+
+.root .button:default .glyph-font, .root .button:default .text {
+    -fx-text-fill: -atom-accent-ink;
+    -fx-fill: -atom-accent-ink;
+}
+
+.root .button:disabled {
+    -fx-opacity: 0.35;
+}
+
+.root .toggle-button {
+    -fx-background-color: -atom-raised;
+    -fx-background-insets: 0;
+    -fx-border-color: -atom-line;
+    -fx-text-fill: -atom-text;
+}
+
+.root .toggle-button:selected {
+    -fx-background-color: #2a2316;
+    -fx-border-color: rgba(226, 179, 106, 0.5);
+    -fx-text-fill: -atom-accent;
+}
+
+.root .segmented-button .toggle-button {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.root .segmented-button .toggle-button.left-pill {
+    -fx-background-radius: 999 0 0 999;
+    -fx-border-radius: 999 0 0 999;
+}
+
+.root .segmented-button .toggle-button.right-pill {
+    -fx-background-radius: 0 999 999 0;
+    -fx-border-radius: 0 999 999 0;
+}
+
+.root .segmented-button .toggle-button.only-button {
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+}
+
+/* Inputs */
+.root .text-field, .root .password-field, .root .combo-box-base, .root .choice-box, .root .spinner {
+    -fx-background-color: -atom-surface;
+    -fx-background-radius: 10;
+    -fx-background-insets: 0;
+    -fx-border-color: -atom-line;
+    -fx-border-radius: 10;
+    -fx-text-fill: -atom-text;
+    -fx-prompt-text-fill: #5e5a54;
+}
+
+.root .text-field:focused, .root .password-field:focused, .root .combo-box-base:focused, .root .choice-box:focused {
+    -fx-border-color: rgba(226, 179, 106, 0.6);
+}
+
+.root .text-area {
+    -fx-background-color: -atom-line, -atom-surface;
+    -fx-background-radius: 10;
+    -fx-background-insets: 0, 1;
+    -fx-text-fill: -atom-text;
+}
+
+.root .text-area .content {
+    -fx-background-color: -atom-surface;
+    -fx-background-radius: 10;
+}
+
+.root .readonly.text-input, .root .text-field:readonly {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -atom-text;
+}
+
+.root .combo-box-base .arrow, .root .choice-box .open-button .arrow, .root .menu-button .arrow {
+    -fx-background-color: -atom-muted;
+}
+
+.root .check-box .box, .root .radio-button .radio {
+    -fx-background-color: -atom-line, -atom-surface;
+    -fx-background-insets: 0, 1;
+}
+
+.root .check-box:selected .box {
+    -fx-background-color: -atom-accent;
+}
+
+.root .check-box:selected .mark {
+    -fx-background-color: -atom-accent-ink;
+}
+
+.root .radio-button:selected .dot {
+    -fx-background-color: -atom-accent;
+}
+
+/* Tables and lists */
+.root .table-view, .root .tree-view, .root .tree-table-view, .root .list-view {
+    -fx-background-color: -atom-line, -atom-bg;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12;
+    -fx-padding: 1;
+}
+
+.root .table-view .column-header-background, .root .tree-table-view .column-header-background {
+    -fx-background-color: -atom-bg;
+    -fx-background-radius: 12 12 0 0;
+}
+
+.root .table-view .column-header, .root .tree-table-view .column-header,
+.root .table-view .filler, .root .tree-table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -atom-line transparent;
+    -fx-size: 32;
+}
+
+.root .table-view .column-header .label, .root .tree-table-view .column-header .label {
+    -fx-text-fill: -atom-muted;
+    -fx-font-size: 11.5px;
+}
+
+.root .list-cell:even, .root .table-row-cell:even, .root .tree-table-row-cell:even,
+.root .list-cell:odd, .root .table-row-cell:odd, .root .tree-table-row-cell:odd {
+    -fx-control-inner-background: -atom-bg;
+}
+
+.root .table-row-cell, .root .tree-table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #121212 transparent;
+    -fx-cell-size: 30;
+}
+
+.root .tree-table-row-cell:hover, .root .table-row-cell:hover {
+    -fx-background-color: #0f0f0f;
+}
+
+.root .tree-table-row-cell:filled:selected, .root .table-row-cell:filled:selected {
+    -fx-background-color: #1c1810;
+}
+
+.root .tree-table-row-cell:filled:selected .text, .root .tree-table-row-cell:filled:selected .label {
+    -fx-fill: -atom-text;
+    -fx-text-fill: -atom-text;
+}
+
+/* Menus, tooltips, popups */
+.root .menu-bar {
+    -fx-background-color: -atom-bg;
+}
+
+.root .context-menu, .root .menu-button .context-menu {
+    -fx-background-color: -atom-raised;
+    -fx-background-radius: 10;
+    -fx-border-color: -atom-line;
+    -fx-border-radius: 10;
+    -fx-padding: 6;
+}
+
+.root .menu-item:focused {
+    -fx-background-color: #2a2316;
+    -fx-background-radius: 6;
+}
+
+.root .menu-item:focused .label {
+    -fx-text-fill: -atom-text;
+}
+
+.root .tooltip {
+    -fx-background-color: -atom-raised;
+    -fx-background-radius: 8;
+    -fx-text-fill: -atom-text;
+    -fx-border-color: -atom-line;
+    -fx-border-radius: 8;
+}
+
+/* Status bar */
+.root .status-bar {
+    -fx-background-color: -atom-bg;
+    -fx-border-color: -atom-line transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.root .status-bar .label {
+    -fx-text-fill: -atom-muted;
+}
+
+/* Scroll bars */
+.root .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.root .scroll-bar .track, .root .scroll-bar .track-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.root .scroll-bar .thumb {
+    -fx-background-color: #2a2a2a;
+    -fx-background-radius: 999;
+    -fx-background-insets: 2;
+}
+
+.root .scroll-bar .thumb:hover {
+    -fx-background-color: #3a3a3a;
+}
+
+.root .scroll-bar .increment-button, .root .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.root .scroll-bar .increment-arrow, .root .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+.root .scroll-pane, .root .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Section headers and dividers */
+.root .separator *.line {
+    -fx-background-color: -atom-line;
+    -fx-border-width: 0;
+}
+
+.root .titled-pane > .title {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -atom-line transparent;
+}
+
+.root .titled-pane > .title > .text {
+    -fx-fill: -atom-text;
+}
+
+.root .titled-pane > .content {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.root .titled-description-pane > .title {
+    -fx-background-color: -atom-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -atom-line;
+    -fx-border-radius: 12;
+}
+
+.root .fieldset > .legend, .root .form .fieldset .legend {
+    -fx-text-fill: -atom-text;
+    -fx-font-size: 15px;
+}
+
+.root .progress-bar > .track {
+    -fx-background-color: -atom-raised;
+    -fx-background-radius: 999;
+}
+
+.root .progress-bar > .bar {
+    -fx-background-color: -atom-accent;
+    -fx-background-radius: 999;
+    -fx-background-insets: 2;
+}
+
+.root .slider .thumb, .root .range-slider .low-thumb, .root .range-slider .high-thumb {
+    -fx-background-color: -atom-accent;
+}
+
+.root .hyperlink, .root .hyperlink:visited {
+    -fx-text-fill: -atom-accent;
+}
+
+.root .chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.root .chart .default-color0.chart-series-line {
+    -fx-stroke: rgba(226, 179, 106, 0.8);
+}
+
+.root .chart .chart-bar {
+    -fx-bar-fill: rgba(226, 179, 106, 0.45);
+}
+
+.root .chart-vertical-grid-lines, .root .chart-horizontal-grid-lines {
+    -fx-stroke: #181818;
+}
+
+/* Sidebar items must win over the generic toggle-button styling above */
+.root .toggle-button.list-item, .root .toggle-button.list-item:selected, .root .toggle-button.list-item:focused {
+    -fx-border-color: transparent;
+    -fx-background-radius: 14;
+    -fx-background-insets: 0;
+}
+
+.root .toggle-button.list-item {
+    -fx-background-color: transparent;
+}
+
+.root .toggle-button.list-item:hover {
+    -fx-background-color: -atom-raised;
+}
+
+.root .toggle-button.list-item:selected {
+    -fx-background-color: #1c1810;
+}
+
+/* The in-window menu bar (not used on macOS, which has the system menu bar) */
+.root .menu-bar .menu, .root .menu-bar .menu:hover, .root .menu-bar .menu:showing {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4 10 4 10;
+}
+
+.root .menu-bar .menu:showing {
+    -fx-background-color: -atom-raised;
+    -fx-background-radius: 6;
+}
+
+/* Icon-only buttons stay flat */
+.root .button.icon-button, .root .button.icon-button:hover, .root .button.icon-button:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 2 6 2 6;
+}
+
+.root .icon-button .glyph-font {
+    -fx-text-fill: -atom-muted;
+}
+
+.root .icon-button:hover .glyph-font {
+    -fx-text-fill: -atom-accent;
+}
+
+/* Split menu buttons: one pill, no inner boxes */
+.root .split-menu-button > .label, .root .split-menu-button > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 999;
+    -fx-text-fill: -atom-text;
+}
+
+.root .split-menu-button:default > .label, .root .split-menu-button:default > .arrow-button {
+    -fx-text-fill: -atom-accent-ink;
+}
+
+.root .split-menu-button:default > .arrow-button > .arrow {
+    -fx-background-color: -atom-accent-ink;
+}
+
+/* Dialog and welcome headers */
+.root .header-panel, .root.dialog-pane .header-panel {
+    -fx-background-color: -atom-bg;
+    -fx-border-color: transparent transparent -atom-line transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* Section titles and the big balance */
+.root .form .fieldset.header .legend {
+    -fx-font-size: 22px;
+    -fx-text-fill: -atom-text;
+    -fx-padding: 0 0 18px 0;
+}
+
+.root .form .field > .label-container > .label {
+    -fx-text-fill: -atom-muted;
+}
+
+.root #balance {
+    -fx-font-size: 26px;
+    -fx-text-fill: -atom-text;
+}
+
+.root #fiatBalance {
+    -fx-text-fill: -atom-muted;
+    -fx-font-size: 15px;
+}
+
+/* Autocomplete and other popups */
+.root .auto-complete-popup > .auto-complete-list, .root .auto-complete-popup .list-view {
+    -fx-background-color: -atom-raised;
+    -fx-background-radius: 10;
+}
+
+.root .auto-complete-popup .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -atom-text;
+}
+
+.root .auto-complete-popup .list-cell:filled:selected, .root .auto-complete-popup .list-cell:filled:hover {
+    -fx-background-color: #2a2316;
+}
+
+.root .form .fieldset > .legend {
+    -fx-font-size: 18px;
+    -fx-text-fill: -atom-text;
+}
+
+.root .tree-table-cell, .root .table-cell {
+    -fx-border-color: transparent;
+}
+
+.root .button:default:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* Option switches in forms use the warm accent; the connection switches in the status bar keep their meaning colours */
+.root .form .field .toggle-switch:selected .thumb-area {
+    -fx-background-color: -atom-accent;
+}
+
+.root .form .field .toggle-switch .thumb-area {
+    -fx-background-color: #2a2a2a;
+    -fx-background-radius: 999;
+}
+
+.root .form .field .toggle-switch .thumb {
+    -fx-background-color: -atom-text;
+    -fx-background-radius: 999;
 }

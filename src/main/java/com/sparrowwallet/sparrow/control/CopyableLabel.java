@@ -24,11 +24,17 @@ public class CopyableLabel extends TextField {
         pseudoClassStateChanged(EMPTY, text == null || text.isEmpty());
         this.textProperty().addListener((ob, o, n) -> {
             pseudoClassStateChanged(EMPTY, n == null || n.isEmpty());
-            // expand the textfield
-            double width = TextUtils.computeTextWidth(this.getFont(), this.getText(), 0.0D) + 2;
-            this.setPrefWidth(width);
-            this.setMaxWidth(width);
+            fitToText();
         });
+        //The theme can set a larger font (e.g. the wallet balance), so refit when the font changes
+        this.fontProperty().addListener((ob, o, n) -> fitToText());
+    }
+
+    private void fitToText() {
+        // expand the textfield
+        double width = TextUtils.computeTextWidth(this.getFont(), this.getText(), 0.0D) + 2;
+        this.setPrefWidth(width);
+        this.setMaxWidth(width);
     }
 
     @Override
